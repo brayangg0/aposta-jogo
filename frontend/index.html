@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Login - BetMundo</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="center">
+  <main class="login">
+    <h1><span class="logo-icon" style="display:inline-grid;margin-right:8px;vertical-align:middle;">B</span>Bet<span class="highlight">Mundo</span></h1>
+    <form id="loginForm" class="stack">
+      <input id="username" autocomplete="username" placeholder="Usuario" required>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Senha" required>
+      <button>Entrar</button>
+      <p id="error" class="error"></p>
+    </form>
+  </main>
+  <script src="/js/api.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      error.textContent = '';
+      try {
+        const data = await request('/api/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            username: username.value,
+            password: password.value
+          })
+        });
+        location.href = data.user.isAdmin ? '/admin.html' : '/dashboard.html';
+      } catch (err) {
+        error.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Historico - Apostas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <span class="brand">Historico</span>
+      <span class="balance" data-balance>R$ 0,00</span>
+    </header>
+    <section id="bets"></section>
+  </main>
+  <nav class="nav">
+    <a href="/dashboard.html">Jogos</a>
+    <a class="active" href="/historico.html">Historico</a>
+    <a data-admin-only class="hidden" href="/admin.html">Admin</a>
+  </nav>
+  <script src="/js/api.js"></script>
+  <script>
+    async function load() {
+      await loadSession();
+      const bets = await request('/api/bets');
+      const root = document.getElementById('bets');
+      root.innerHTML = bets.length ? '' : '<p class="message">Sem apostas ainda.</p>';
+      bets.forEach(bet => {
+        const el = document.createElement('article');
+        el.className = 'card';
+        el.innerHTML = `
+          <div class="row"><strong>${bet.team1} vs ${bet.team2}</strong><span class="status ${bet.status}">${bet.status}</span></div>
+          <p class="meta">${dateTime(bet.datetime)} - ${bet.betType}</p>
+          <p>Valor: ${money(bet.amount)} | Odd: ${Number(bet.odds).toFixed(2)}</p>
+          <p>Retorno possivel: ${money(bet.amount * bet.odds)}</p>
+        `;
+        root.appendChild(el);
+      });
+    }
+    load().catch(() => location.href = '/');
+  </script>
+</body>
+</html>

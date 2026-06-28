@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin - Apostas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-page">
+  <main class="app">
+    <header class="topbar">
+      <span class="brand">Admin</span>
+      <button class="secondary" style="width:auto;min-height:36px" onclick="logout()">Sair</button>
+    </header>
+    <section class="admin-tabs">
+      <button class="active" data-tab="stats">Resumo</button>
+      <button data-tab="users">Usuarios</button>
+      <button data-tab="ledger">Por Usuario</button>
+      <button data-tab="games">Jogos</button>
+      <button data-tab="bets">Apostas</button>
+      <button data-tab="test">Teste</button>
+    </section>
+
+    <section id="stats" class="admin-section"></section>
+
+    <section id="users" class="admin-section hidden">
+      <form id="userForm" class="panel stack">
+        <input id="uUsername" placeholder="Usuario" required>
+        <input id="uPassword" type="password" placeholder="Senha" required>
+        <input id="uBalance" type="number" step="0.01" placeholder="Saldo inicial">
+        <select id="uAdmin">
+          <option value="">Usuario comum</option>
+          <option value="1">Administrador</option>
+        </select>
+        <button>Criar usuario</button>
+      </form>
+      <div id="userList"></div>
+    </section>
+
+    <section id="ledger" class="admin-section hidden"></section>
+
+    <section id="games" class="admin-section hidden">
+      <div class="grid two" style="margin-bottom:10px">
+        <button id="syncGames">Sincronizar API</button>
+        <button class="secondary" id="reloadGames">Recarregar</button>
+      </div>
+      <form id="gameForm" class="panel stack">
+        <select id="gSport">
+          <option>Futebol</option>
+          <option>Basquete</option>
+        </select>
+        <input id="gLeague" placeholder="Liga">
+        <input id="gTeam1" placeholder="Time 1" required>
+        <input id="gTeam2" placeholder="Time 2" required>
+        <input id="gDatetime" type="datetime-local" required>
+        <div class="grid two">
+          <input id="gOdd1" type="number" step="0.01" placeholder="Odd time 1" required>
+          <input id="gOdd2" type="number" step="0.01" placeholder="Odd time 2" required>
+        </div>
+        <input id="gDraw" type="number" step="0.01" placeholder="Odd empate, se houver">
+        <button>Adicionar jogo</button>
+      </form>
+      <div id="gameList"></div>
+    </section>
+
+    <section id="bets" class="admin-section hidden"></section>
+    <section id="test" class="admin-section hidden"></section>
+  </main>
+  <nav class="nav">
+    <a href="/dashboard.html">Jogos</a>
+    <a href="/historico.html">Historico</a>
+    <a class="active" href="/admin.html">Admin</a>
+  </nav>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

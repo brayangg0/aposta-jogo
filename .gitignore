@@ -1,0 +1,17 @@
+node_modules/
+backend/node_modules/
+api-esportiva/node_modules/
+
+*.log
+*.err.log
+
+*.sqlite
+*.sqlite3
+backend/db.sqlite
+backend/sessions.sqlite
+
+.env
+.env.*
+
+.DS_Store
+Thumbs.db

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BetMundo - Apostas Esportivas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/dashboard.html">
+        <span class="logo-icon">B</span>
+        <span>Bet<span class="logo-accent">Mundo</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a class="active" href="/dashboard.html">Futebol</a>
+        <a href="/historico.html">Historico</a>
+        <button class="nav-copy-link" id="copyReferralLink" type="button">Meu link</button>
+        <a data-admin-only class="hidden" href="/admin.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <span class="balance-chip" data-balance>R$ 0,00</span>
+        <button class="btn btn-outline" type="button" onclick="logout()">Sair</button>
+        <button class="hamburger" id="menuBtn" type="button" aria-label="Menu">=</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sportsbook-layout">
+    <aside class="sports-rail">
+      <h2>Em Alta</h2>
+      <button class="rail-item active" type="button">Futebol - Proximos</button>
+      <button class="rail-item" type="button">Copa do Mundo 2026</button>
+      <button class="rail-item" type="button">Selecao</button>
+      <button class="rail-item" type="button">Serie B</button>
+      <button class="rail-item" type="button">Libertadores</button>
+      <button class="rail-item" type="button">Champions League</button>
+    </aside>
+
+    <section class="book-content">
+      <div id="listView">
+        <section class="premium-hero">
+          <div>
+            <span class="hero-kicker">Futebol pre-jogo</span>
+            <h1>Monte apostas com odds premium</h1>
+            <p>Escolha jogos, abra mercados extras e crie combinacoes em poucos toques.</p>
+          </div>
+        </section>
+        <div class="book-toolbar">
+          <div>
+            <h1>Futebol - Proximas partidas</h1>
+            <p>Pagamento antecipado e acumulado aumentado em mercados selecionados.</p>
+          </div>
+          <label class="book-search">
+            <span>Buscar</span>
+            <input id="gameSearch" type="search" placeholder="Time ou liga">
+          </label>
+        </div>
+        <div class="events-table" id="eventsTable"></div>
+      </div>
+
+      <div id="detailView" class="hidden">
+        <button class="back-link" id="backToList" type="button">Voltar aos jogos</button>
+        <section class="event-hero" id="eventHero"></section>
+        <nav class="market-tabs" id="marketTabs"></nav>
+        <section id="marketGroups"></section>
+      </div>
+    </section>
+
+    <aside class="betslip">
+      <h3>Bilhete de apostas</h3>
+      <div id="betslipContent"></div>
+      <div id="betslipSummary" class="hidden">
+        <div class="row" style="margin-top:12px;font-weight:800;font-size:.9rem;">
+          <span>Selecoes:</span>
+          <span id="selectionCount" class="highlight">0</span>
+        </div>
+        <div class="ticket-form">
+          <label><span>Valor*</span><input type="number" class="stake-input" id="stakeInput" placeholder="R$ 0,00" min="1" step="0.01"></label>
+          <label><span>Cliente recebe</span><input id="potentialWin" readonly value="R$ 0,00"></label>
+          <label><span>Nome*</span><input id="ticketName" placeholder="Nome do apostador"></label>
+          <label><span>Telefone</span><input id="ticketPhone" placeholder="Opcional"></label>
+          <label><span>Operador</span><input id="ticketOperator" placeholder="Opcional"></label>
+        </div>
+        <div class="ticket-actions">
+          <button class="btn btn-outline" id="clearBetslipBtn" type="button">Limpar</button>
+          <button class="btn-place-bet" id="placeBetBtn" type="button" disabled>Pre-bilhete</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toastContainer"></div>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
